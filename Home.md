@@ -2,8 +2,8 @@ Simple Mongo Object Framework (SMOF) is an ORM built in Java for [MongoDB](https
 
 To get started with Smof:
 
-1 Check the pre-requisites section on how to install the dependencies of this project;
-2 Check the getting started section for a quick tour around this project;
+1 Check the pre-requisites section on how to install the dependencies of this project;  
+2 Check the getting started section for a quick tour around this project;  
 
 
 
