@@ -7,4 +7,4 @@ To get started with Smof:
 
 
 
-*This wiki is a work in progress*
+Note: *This wiki is a work in progress*
