@@ -23,6 +23,26 @@ Now, with this connection you can load and create collections, insert, update or
 
 The main goal of this project is to (automatically) turn java objects in [BSON](http://bsonspec.org/) documents, stored by mongoDB. To achieve this goal efficiently, but still give the user some control over the serialized data, all java object that are to be serialized to BSON documents must have some specifications.
 
+To load a collection in smof:
+```java
+import org.smof.collection.Smof;
+
+public static void main(String[] args) {
+		//create the smof object with host, port and database name
+		final Smof smof = Smof.create("localhost", 27017, "myDB");
+		//create a new bottle
+		final Bottle bottle = new Bottle("water", 1.0);
+		//loads a collection and map it to a type
+		smof.loadCollection("bottles", Bottle.class);
+		//always close the connection
+		smof.close();
+}
+```
+
+Can i map a collection to any java type?
+* Short answer: No
+* Long answer: Keep reading :)
+
 ### Element
 
 All java objects that are to be mapped to a mongo collection must have some special properties (e.g. the `_id` property). However, all this "special properties" are already taken care by the `Element` class.
@@ -91,11 +111,11 @@ public static class Bottle extends AbstractElement {
 }
 ``` 
 This specification is made through [Java Annotations](https://docs.oracle.com/javase/tutorial/java/annotations/). The basic smofTypes are:
-* `@SmofString` - a general purpose string
-* `@SmofNumber`- a BsonNumber. Assumes different Bson types, according to the field's java type.
-* `@SmofDate` - Used for dates. Supports [Java 8 Time](https://docs.oracle.com/javase/8/docs/api/java/time/package-summary.html) and [JodaTime](http://www.joda.org/joda-time/).
-* `@SmofByte`
-* `@SmofBoolean`
-* `@SmofArray`
-* `@SmofObject`
-* `@SmofObjectId`
+* `@SmofString` - a general purpose string;
+* `@SmofNumber`- a BsonNumber. Assumes different Bson types, according to the field's java type;
+* `@SmofDate` - Used for dates. Supports [Java 8 Time](https://docs.oracle.com/javase/8/docs/api/java/time/package-summary.html) and [JodaTime](http://www.joda.org/joda-time/);
+* `@SmofByte` - Useful for byte arrays;
+* `@SmofBoolean` - Useful for booleans;
+* `@SmofArray` - Maps java collections to BSONArrays. The API only supports java collections at the moment.
+* `@SmofObject` - Useful for user-created java objects. All types used in one or more fields tagged with this SmofType must specify the **minimal required smof properties**. This tag is also used for referencing other objects (see **referencing**);
+* `@SmofObjectId` - Used to store direct `ObjectId` references.
