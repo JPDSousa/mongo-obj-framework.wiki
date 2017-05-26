@@ -30,8 +30,6 @@ import org.smof.collection.Smof;
 public static void main(String[] args) {
 		//create the smof object with host, port and database name
 		final Smof smof = Smof.create("localhost", 27017, "myDB");
-		//create a new bottle
-		final Bottle bottle = new Bottle("water", 1.0);
 		//loads a collection and map it to a type
 		smof.loadCollection("bottles", Bottle.class);
 		//always close the connection
@@ -40,7 +38,7 @@ public static void main(String[] args) {
 ```
 
 Can i map a collection to any java type?
-* Short answer: No
+* Short answer: No, only types that implement the `Element` type.
 * Long answer: Keep reading :)
 
 ### Element
@@ -119,3 +117,30 @@ This specification is made through [Java Annotations](https://docs.oracle.com/ja
 * `@SmofArray` - Maps java collections to BSONArrays. The API only supports java collections at the moment.
 * `@SmofObject` - Useful for user-created java objects. All types used in one or more fields tagged with this SmofType must specify the **minimal required smof properties**. This tag is also used for referencing other objects (see **referencing**);
 * `@SmofObjectId` - Used to store direct `ObjectId` references.
+
+## Write Operations
+
+Write operations can be divided in two main areas: Inserts and updates.
+
+### Inserts
+
+An insert is quite straightforward. All you need is to create a Smof instance, load or create the collection you want to map to the correspondent type and finally, use the Smof instance to insert the desired element:
+
+```java
+import org.smof.collection.Smof;
+
+public static void main(String[] args) {
+		//create the smof object with host, port and database name
+		final Smof smof = Smof.create("localhost", 27017, "myDB");
+		//create a new bottle
+		final Bottle bottle = new Bottle("water", 1.0);
+		//loads a collection and map it to a type
+		smof.loadCollection("bottles", Bottle.class);
+		//saves the bottle
+		smof.insert(bottle);
+		//always close the connection
+		smof.close();
+}
+```
+
+As i said, quite straightforward. **Note:** In smof, an insert is basically a [replace](https://docs.mongodb.com/manual/reference/method/db.collection.findOneAndReplace/) with upsert. This prevents the mongodbdriver from throwing an exception when an element that already exists is added to the collection.
