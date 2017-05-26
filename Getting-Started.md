@@ -144,3 +144,18 @@ public static void main(String[] args) {
 ```
 
 As i said, quite straightforward. **Note:** In smof, an insert is basically a [replace](https://docs.mongodb.com/manual/reference/method/db.collection.findOneAndReplace/) with upsert. This prevents the mongodbdriver from throwing an exception when an element that already exists is added to the collection.
+
+### Updates
+
+Updates are a bit more complex than inserts. These operations can be divided in two groups: *replace* operations (i.e. state-based operations) and *update* (i.e. op-based operations). As smof is an ORM, where the object(s) you're working on is always in memory, the full state of such object is always present, thus replaces are the recommended operations. **In other words**, you read the object from the database, update such object and then issue a replace on the database two fully replace the outdated object by its most updated version:
+
+```java
+//...
+//...
+		//fill the bottle
+		bottle.fill(0.5);
+		//update the object on the database
+		smof.update(Bottle.class).fromElement(bottle);
+```
+
+Actually, this is indeed quite easy-to-use. This whole process is so smooth because Smof assumes that `bottle` is already in the database (i.e. has an already-existent `_id`), thus it simply searches for the element's id and replaces the first result by the object passed in the `fromElement` method (*note:* as all MongoDB collections have a unique index on the `_id` property, the 'first result' in this query will actually (always) be the only result, so you can trust the database will find the right object).
