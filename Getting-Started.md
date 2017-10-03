@@ -111,7 +111,7 @@ public static class Bottle extends AbstractElement {
 This specification is made through [Java Annotations](https://docs.oracle.com/javase/tutorial/java/annotations/). The basic smofTypes are:
 * `@SmofString` - a general purpose string;
 * `@SmofNumber`- a BsonNumber. Assumes different Bson types, according to the field's java type;
-* `@SmofDate` - Used for dates. Supports [Java 8 Time](https://docs.oracle.com/javase/8/docs/api/java/time/package-summary.html) and [JodaTime](http://www.joda.org/joda-time/);
+* `@SmofDate` - Used for dates. Supports [Java 8 Time](https://docs.oracle.com/javase/8/docs/api/java/time/package-summary.html) and [Java Date](https://docs.oracle.com/javase/8/docs/api/java/util/Date.html) (natively supported by the MongoDB Java Driver);
 * `@SmofByte` - Useful for byte arrays;
 * `@SmofBoolean` - Useful for booleans;
 * `@SmofArray` - Maps java collections to BSONArrays. The API only supports java collections at the moment.
